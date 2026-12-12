@@ -1,4 +1,6 @@
 __pycache__
 venv
 database.db
+database-before-large-test.db
 config.py
+.vscode/

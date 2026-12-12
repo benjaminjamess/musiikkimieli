@@ -38,3 +38,7 @@ CREATE TABLE IF NOT EXISTS item_classes(
     title TEXT,
     value TEXT
 );
+
+CREATE INDEX IF NOT EXISTS idx_comments_item_id ON comments(item_id);
+CREATE INDEX IF NOT EXISTS idx_replies_item_id ON replies(item_id);
+CREATE INDEX IF NOT EXISTS idx_item_classes_item_id ON item_classes(item_id);

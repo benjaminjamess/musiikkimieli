@@ -48,3 +48,17 @@ Voit käynnistää sovelluksen näin:
 ```
 $ flask run
 ```
+
+## Suuren testiaineiston luominen
+
+Luo oletusaineisto:
+
+```
+$ python seed.py
+```
+
+Oletuksena skripti luo 1000 käyttäjää, 1 000 000 kappalesuositusta ja
+10 000 000 kommenttia.
+
+Skripti poistaa aikaisemmat käyttäjät, suositukset, kommentit, vastaukset ja
+luokittelut testiaineiston luomisen yhteydessä.

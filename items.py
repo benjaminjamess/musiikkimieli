@@ -43,10 +43,20 @@ def get_classes(item_id):
     sql = "SELECT title, value FROM item_classes WHERE item_id = ?"
     return db.query(sql, [item_id])
 
-def get_items():
-    """return all items"""
-    sql = "SELECT id, title FROM items ORDER BY id DESC"
-    return db.query(sql)
+def item_count():
+    """return the number of items"""
+    sql = "SELECT COUNT(*) AS count FROM items"
+    return db.query(sql)[0]["count"]
+
+def get_items(page, page_size):
+    """return one page of items"""
+    sql = """SELECT id, title
+             FROM items
+             ORDER BY id DESC
+             LIMIT ? OFFSET ?"""
+    limit = page_size
+    offset = page_size * (page - 1)
+    return db.query(sql, [limit, offset])
 
 def get_item(item_id):
     """return a recommendation with its user"""
