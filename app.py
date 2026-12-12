@@ -4,10 +4,9 @@ import re
 import secrets
 import sqlite3
 import math
-import time
 
 from flask import Flask
-from flask import abort, flash, g, redirect, render_template, request, session
+from flask import abort, flash, redirect, render_template, request, session
 
 import config
 import db
@@ -33,16 +32,8 @@ def check_logged_in():
 @app.before_request
 def ensure_csrf_token():
     """create token if user doesn't already have one"""
-    g.start_time = time.time()
     if request.method == "GET" and "user_id" in session and "csrf_token" not in session:
         session["csrf_token"] = secrets.token_hex(16)
-
-@app.after_request
-def log_request_time(response):
-    """log request processing time"""
-    elapsed_time = round(time.time() - g.start_time, 2)
-    print("elapsed time:", elapsed_time, "s")
-    return response
 
 db.initialize()
 

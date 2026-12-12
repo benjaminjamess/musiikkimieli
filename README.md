@@ -62,3 +62,20 @@ Oletuksena skripti luo 1000 käyttäjää, 1 000 000 kappalesuositusta ja
 
 Skripti poistaa aikaisemmat käyttäjät, suositukset, kommentit, vastaukset ja
 luokittelut testiaineiston luomisen yhteydessä.
+
+## Suuren tietomäärän käsittely
+
+Suorituskykyä testattiin SQLite-tietokannalla, jossa oli 1000 käyttäjää,
+1 000 000 kappalesuositusta ja 10 000 000 kommenttia. Mittaukset tehtiin
+suosituksen sivuilla `/item/1`–`/item/5`. Ennen mittauksia ilman indeksiä
+poistettiin `comments.item_id`-indeksi.
+
+BEFORE INDEX:
+item/1 : 0.79 s
+Item/2 : 0.75 s
+Item/3 : 0.76 s
+item/4 : 0.79 s
+item/5 : 0.76 s
+
+Indeksin kanssa ajat näkyivät `0,00` sekuntina, todennäköisesti siksi, että aika
+pyöristettiin alaspäin.
