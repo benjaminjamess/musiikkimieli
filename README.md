@@ -70,12 +70,12 @@ Suorituskykyä testattiin SQLite-tietokannalla, jossa oli 1000 käyttäjää,
 suosituksen sivuilla `/item/1`–`/item/5`. Ennen mittauksia ilman indeksiä
 poistettiin `comments.item_id`-indeksi.
 
-BEFORE INDEX:
-item/1 : 0.79 s
-Item/2 : 0.75 s
-Item/3 : 0.76 s
-item/4 : 0.79 s
-item/5 : 0.76 s
+Ennen indeksi:
+item/1 : `0,79` s
+Item/2 : `0,75` s
+Item/3 : `0,76` s
+item/4 : `0,79` s
+item/5 : `0,76` s
 
 Indeksin kanssa ajat näkyivät `0,00` sekuntina, todennäköisesti siksi, että aika
 pyöristettiin alaspäin.
